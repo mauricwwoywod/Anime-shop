@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#111;color:white">
+
+<h1>Admin</h1>
+
+<input id="name" placeholder="Name"><br>
+<input id="price" placeholder="Preis"><br>
+<input id="image" placeholder="Bild URL"><br>
+<input id="file" placeholder="Download URL"><br>
+
+<button onclick="add()">Hinzufügen</button>
+
+<script>
+async function add(){
+ await fetch('http://localhost:4242/add-product',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body: JSON.stringify({
+    name: name.value,
+    price: price.value,
+    image: image.value,
+    fileUrl: file.value
+  })
+ });
+ alert('OK');
+}
+</script>
+
+</body>
+</html>
